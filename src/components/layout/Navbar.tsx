@@ -134,18 +134,18 @@ export function Navbar() {
           : 'border-b border-white/10 bg-navy'
       }`}
     >
-      <div className="container-site flex h-[72px] items-center justify-between gap-4">
+      <div className="container-site flex min-h-[76px] items-center justify-between gap-4 py-2">
         {/* Wordmark */}
         <Link
           href="/"
-          className="shrink-0 rounded-md py-1 focus-visible:outline-aqua"
+          className="shrink-0 rounded-md focus-visible:outline-aqua"
           aria-label="BloomStack Home"
         >
           <BrandMark variant="dark" />
         </Link>
 
         {/* Desktop navigation — switches to mobile drawer below xl to avoid crowding */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center justify-center gap-1 xl:flex">
           <Link
             href="/"
             className={`relative rounded-md px-2.5 py-2 text-[0.875rem] font-medium transition-colors ${
@@ -196,7 +196,7 @@ export function Navbar() {
                 id="desktop-services-menu"
                 role="region"
                 aria-label="BloomStack services"
-                className="absolute left-1/2 top-full z-50 mt-3 w-[640px] -translate-x-1/2 rounded-2xl border border-aqua/20 bg-navy-elevated p-5 shadow-[var(--shadow-dark)]"
+                className="absolute left-0 top-full z-50 mt-3 w-[640px] rounded-2xl border border-aqua/20 bg-navy-elevated p-5 shadow-[var(--shadow-dark)]"
               >
                 <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
                   <div>
@@ -256,19 +256,18 @@ export function Navbar() {
               )}
             </Link>
           ))}
-        </nav>
-
-        {/* Right actions */}
-        <div className="flex items-center gap-3">
           <Link
             href="/get-a-quote"
             data-magnetic="true"
-            className="hidden items-center gap-1.5 rounded-lg bg-aqua px-4 py-2.5 text-[0.875rem] font-semibold text-navy whitespace-nowrap transition-colors hover:bg-aqua-soft sm:inline-flex"
+            className="ml-3 inline-flex items-center gap-1.5 rounded-lg bg-aqua px-4 py-2.5 text-[0.875rem] font-semibold text-navy whitespace-nowrap transition-colors hover:bg-aqua-soft"
           >
             Start Your Project
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+        </nav>
 
+        {/* Mobile menu button */}
+        <div className="ml-auto xl:hidden">
           <button
             ref={mobileToggleRef}
             type="button"
@@ -296,14 +295,14 @@ export function Navbar() {
             id="mobile-nav-drawer"
             className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-aqua/20 bg-navy shadow-[var(--shadow-dark)]"
           >
-            <div className="flex h-[72px] items-center justify-between border-b border-white/10 px-5">
+            <div className="flex min-h-[76px] items-center justify-between gap-3 border-b border-white/10 px-5">
               <BrandMark variant="dark" />
               <button
                 ref={mobileCloseRef}
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-aqua hover:text-aqua"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-aqua hover:text-aqua"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

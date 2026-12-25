@@ -83,6 +83,7 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     '@type': 'Organization',
     name: SITE_CONFIG.brandName,
     url: siteUrl,
+    logo: `${siteUrl}/branding/bloomstack-final-logo.png`,
     slogan: SITE_CONFIG.tagline,
     description: SITE_CONFIG.defaultSocialDescription,
   };

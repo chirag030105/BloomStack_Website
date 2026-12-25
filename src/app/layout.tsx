@@ -35,6 +35,10 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.defaultSocialDescription,
   applicationName: SITE_CONFIG.brandName,
+  icons: {
+    icon: '/branding/bloomstack-final-logo.png',
+    apple: '/branding/bloomstack-final-logo.png',
+  },
   formatDetection: {
     email: false,
     address: false,

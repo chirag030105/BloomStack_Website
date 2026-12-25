@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { registerGsapPlugins } from './gsap-config';
+import { BrandMark } from '@/components/BrandMark';
 
 const STORAGE_KEY = 'bs_intro_seen';
 
@@ -94,31 +95,7 @@ export function SitePreloader() {
       className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-navy text-white"
     >
       <div ref={markRef} className="flex flex-col items-center">
-        <svg
-          width="48"
-          height="48"
-          viewBox="0 0 36 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="mb-4"
-        >
-          <rect
-            x="1"
-            y="1"
-            width="34"
-            height="34"
-            rx="9"
-            fill="#112A45"
-            stroke="rgba(130, 216, 207, 0.35)"
-            strokeWidth="1.25"
-          />
-          <path d="M9 22.5L18 27L27 22.5L24.2 21.1L18 24.2L11.8 21.1L9 22.5Z" fill="#0F8B8D" />
-          <path d="M9 17.75L18 22.25L27 17.75L24.2 16.35L18 19.45L11.8 16.35L9 17.75Z" fill="#3BB5B2" />
-          <path d="M18 8.5L27 13L18 17.5L9 13L18 8.5Z" fill="#82D8CF" />
-        </svg>
-        <p className="font-display text-2xl font-extrabold tracking-[-0.03em]">
-          Bloom<span className="text-aqua">Stack</span>
-        </p>
+        <BrandMark variant="dark" showTagline />
         <div className="mt-5 h-[2px] w-36 overflow-hidden rounded-full bg-white/15">
           <div ref={barRef} className="h-full w-full bg-aqua" style={{ transform: 'scaleX(0)' }} />
         </div>

@@ -1,10 +1,13 @@
 import { ImageResponse } from 'next/og';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-export const alt = 'BloomStack — Software built to grow.';
+export const alt = 'BloomStack — Turning ideas into impact';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
+  const logo = readFileSync(join(process.cwd(), 'public/branding/bloomstack-final-logo.png')).toString('base64');
   return new ImageResponse(
     (
       <div
@@ -20,28 +23,8 @@ export default function OpenGraphImage() {
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 12,
-              background: '#112A45',
-              border: '2px solid rgba(130, 216, 207, 0.45)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#82D8CF',
-              fontSize: 28,
-              fontWeight: 800,
-            }}
-          >
-            B
-          </div>
-          <div style={{ display: 'flex', fontSize: 34, fontWeight: 800, letterSpacing: '-0.03em' }}>
-            Bloom<span style={{ color: '#82D8CF' }}>Stack</span>
-          </div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/png;base64,${logo}`} alt="BloomStack" width={360} height={120} />
 
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 940 }}>
           <div
@@ -78,18 +61,6 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 24,
-            fontSize: 20,
-            color: '#82D8CF',
-            fontWeight: 600,
-          }}
-        >
-          <span>Software built to grow.</span>
-        </div>
       </div>
     ),
     { ...size }
