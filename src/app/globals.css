@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Official BloomStack Teal Trust Palette */
+  --color-navy: #0B1F33;
+  --color-navy-deep: #071524;
+  --color-navy-elevated: #112A45;
+  --color-navy-border: #1E3B59;
+
+  --color-teal: #0F8B8D;
+  --color-teal-accessible: #0B7173;
+  --color-teal-hover: #085A5C;
+  --color-teal-soft: #E3F3F3;
+
+  --color-aqua: #82D8CF;
+  --color-aqua-soft: #B8EDE7;
+
+  --color-mist: #F2F8F8;
+  --color-mist-tint: #E4EFEF;
+  --color-mist-border: #D2E0E2;
+
+  --color-blue-grey: #536575;
+  --color-slate-on-dark: #B6C7D6;
+
+  --color-ink: #0B1F33;
+  --color-surface: #FFFFFF;
+
+  --color-danger: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-danger-border: #FECDCA;
+  --color-success: #067647;
+  --color-success-bg: #ECFDF3;
+  --color-success-border: #ABEFC6;
+
+  /* Typography */
+  --font-display: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 2px rgba(11, 31, 51, 0.05);
+  --shadow-card: 0 8px 30px -12px rgba(11, 31, 51, 0.12);
+  --shadow-elevated: 0 20px 50px -20px rgba(11, 31, 51, 0.24);
+  --shadow-dark: 0 20px 50px -20px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  color-scheme: light;
+  --bs-navy: #0B1F33;
+  --bs-navy-deep: #071524;
+  --bs-navy-elevated: #112A45;
+  --bs-teal: #0F8B8D;
+  --bs-teal-accessible: #0B7173;
+  --bs-aqua: #82D8CF;
+  --bs-mist: #F2F8F8;
+  --bs-blue-grey: #536575;
+  --bs-slate-on-dark: #B6C7D6;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bs-mist);
+  color: var(--bs-navy);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Fluid editorial type helpers */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.display-page {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+}
+
+.heading-card {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--bs-teal-accessible);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--bs-aqua);
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--bs-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: 2px solid var(--bs-aqua);
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subtle architectural grid background (palette-locked, ultra restrained) */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(130, 216, 207, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 216, 207, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Homepage video is framed to keep the laptop clear of the copy. */
+.home-hero {
+  --hero-media-height: 56.25vw;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: calc(var(--hero-media-height) + 2rem);
+}
+
+.home-hero-media {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--hero-media-height);
+  overflow: hidden;
+  pointer-events: none;
+  background: #071524 url('/hero-banner-poster.webp?v=1d5ecd48ab06') center / cover no-repeat;
+}
+
+.home-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.home-hero-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--hero-media-height);
+  pointer-events: none;
+  background: linear-gradient(to bottom, #071524 0%, rgba(7, 21, 36, 0.3) 12%, transparent 32%);
+}
+
+.home-hero-copy {
+  max-width: 39rem;
+}
+
+.home-hero-video-toggle {
+  position: absolute;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(7, 21, 36, 0.8);
+  color: white;
+  cursor: pointer;
+}
+
+.home-hero-video-toggle:hover {
+  background: #112a45;
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(35rem, 43vw, 48rem);
+    padding-block: 4rem;
+  }
+
+  .home-hero-media,
+  .home-hero-shade {
+    inset: 0 0 0 auto;
+    width: 80%;
+    height: 100%;
+  }
+
+  .home-hero-shade {
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      #071524 0%,
+      rgba(7, 21, 36, 0.98) 27%,
+      rgba(7, 21, 36, 0.91) 39%,
+      rgba(7, 21, 36, 0.55) 48%,
+      transparent 61%
+    );
+  }
+
+  .home-hero-copy {
+    width: 46%;
+    max-width: 36rem;
+  }
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 51, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Container width system */
+.container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* Prose refinement for reading pages */
+.editorial-prose p {
+  color: var(--bs-blue-grey);
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+
+.editorial-prose p + p {
+  margin-top: 1rem;
+}
+
+.editorial-prose ul {
+  margin-top: 0.75rem;
+}
+
+/* Prevent descender clipping inside masked reveal wrappers */
+.reveal-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(130, 216, 207, 0.35);
+  color: var(--bs-navy);
+}

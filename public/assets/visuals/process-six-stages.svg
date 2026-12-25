@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 120" width="960" height="120" role="img" aria-labelledby="ps-title ps-desc">
+  <title id="ps-title">Six-stage software development timeline</title>
+  <desc id="ps-desc">Connected six-stage workflow moving from Discovery and Planning through Strategy and Design, Development, Testing and QA, Deployment and Launch, to Support and Maintenance.</desc>
+  <line x1="74" y1="42" x2="886" y2="42" stroke="#D2E0E2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="74" y1="42" x2="886" y2="42" stroke="#0F8B8D" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(74,42)">
+      <circle r="20" fill="#0B1F33" stroke="#82D8CF" stroke-width="2"/>
+      <text y="5" fill="#82D8CF" font-family="monospace" font-size="12" font-weight="700">01</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Discovery</text>
+      <text y="60" fill="#536575" font-size="10">&amp; Planning</text>
+    </g>
+    <g transform="translate(236,42)">
+      <circle r="20" fill="#0B1F33" stroke="#82D8CF" stroke-width="2"/>
+      <text y="5" fill="#82D8CF" font-family="monospace" font-size="12" font-weight="700">02</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Strategy</text>
+      <text y="60" fill="#536575" font-size="10">&amp; UI/UX Design</text>
+    </g>
+    <g transform="translate(399,42)">
+      <circle r="20" fill="#0B7173" stroke="#0B1F33" stroke-width="2"/>
+      <text y="5" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">03</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Development</text>
+      <text y="60" fill="#536575" font-size="10">Iterative builds</text>
+    </g>
+    <g transform="translate(561,42)">
+      <circle r="20" fill="#0B1F33" stroke="#82D8CF" stroke-width="2"/>
+      <text y="5" fill="#82D8CF" font-family="monospace" font-size="12" font-weight="700">04</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Testing</text>
+      <text y="60" fill="#536575" font-size="10">&amp; QA</text>
+    </g>
+    <g transform="translate(724,42)">
+      <circle r="20" fill="#0B1F33" stroke="#82D8CF" stroke-width="2"/>
+      <text y="5" fill="#82D8CF" font-family="monospace" font-size="12" font-weight="700">05</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Deployment</text>
+      <text y="60" fill="#536575" font-size="10">&amp; Launch</text>
+    </g>
+    <g transform="translate(886,42)">
+      <circle r="20" fill="#0B7173" stroke="#82D8CF" stroke-width="2"/>
+      <text y="5" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">06</text>
+      <text y="44" fill="#0B1F33" font-size="11.5" font-weight="700">Support</text>
+      <text y="60" fill="#536575" font-size="10">&amp; Maintenance</text>
+    </g>
+  </g>
+</svg>
